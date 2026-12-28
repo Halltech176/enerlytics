@@ -4,6 +4,7 @@ import com.enerlytics.ingestionservice.dto.EnergyUsageDto;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.MediaType;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -14,9 +15,18 @@ import java.util.concurrent.ThreadLocalRandom;
 
 @Slf4j
 @Component
+@ConditionalOnProperty(
+        prefix = "simulation",
+        name = "enabled",
+        havingValue = "true",
+        matchIfMissing = false
+)
 public class ContinousDataSimulator implements CommandLineRunner {
 
     private final RestClient restClient;
+
+    @Value("${simulation.device-ids-url}")
+    private String deviceIdsUrl;
 
     @Value("${simulation.requests-per-interval}")
     private int requestsPerInterval;
@@ -35,13 +45,18 @@ public class ContinousDataSimulator implements CommandLineRunner {
 
     @Scheduled(fixedRateString = "${simulation.interval-ms}")
     public void sendMockData() {
+        Long[] deviceIds = restClient.get().uri(deviceIdsUrl).retrieve().body(Long[].class);
+        if (deviceIds == null || deviceIds.length == 0) {
+            log.debug("No assigned devices available for simulation");
+            return;
+        }
 
         var random = ThreadLocalRandom.current();
 
         for (int i = 0; i < requestsPerInterval; i++) {
 
             EnergyUsageDto dto = EnergyUsageDto.builder()
-                    .deviceId(random.nextLong(1, 6))
+                    .deviceId(deviceIds[random.nextInt(deviceIds.length)])
                     .energyConsumed(
                             Math.round(
                                     random.nextDouble(0.0, 2.0) * 100.0
@@ -59,7 +74,7 @@ public class ContinousDataSimulator implements CommandLineRunner {
                         .retrieve()
                         .toBodilessEntity();
 
-                log.info("Sent mock data: {}", dto);
+                log.debug("Sent mock data: {}", dto);
 
             } catch (Exception e) {
 

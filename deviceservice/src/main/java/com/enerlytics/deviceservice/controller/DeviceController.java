@@ -2,6 +2,7 @@ package com.enerlytics.deviceservice.controller;
 
 
 import com.enerlytics.deviceservice.dto.DeviceDto;
+import java.util.List;
 import com.enerlytics.deviceservice.entity.Device;
 import com.enerlytics.deviceservice.service.DeviceService;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,11 @@ public class DeviceController {
 
     public DeviceController(DeviceService deviceService){
         this.deviceService = deviceService;
+    }
+
+    @GetMapping("/ids")
+    public List<Long> getAssignedDeviceIds() {
+        return deviceService.getAssignedDeviceIds();
     }
 
     @GetMapping("/{id}")
