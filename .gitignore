@@ -1,0 +1,6 @@
+# Kafka persistent data
+docker/kafka-data/
+
+# Other Docker persistent data
+docker/postgres-data/
+docker/redis-data/
