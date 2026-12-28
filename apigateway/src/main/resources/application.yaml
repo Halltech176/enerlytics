@@ -1,6 +1,15 @@
 spring:
   application:
     name: apigateway
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8091/realms/enerlytics-security-realm
+
+
+
 server:
   port: 9000
 
@@ -34,3 +43,25 @@ resilience4j:
         wait-duration-in-open-state: 5s
         permitted-number-of-calls-in-half-open-state: 2
         automatic-transition-from-open-to-half-open-enabled: true
+
+keycloak:
+  auth:
+    jwt-set-uri: http://localhost:8091/realms/enerlytics-security-realm/protocol/openid-connect/certs
+
+
+security:
+  excluded:
+    urls: /actuator/**,/swagger-ui.html,/swagger-ui/**,/v3/api-docs/**,/v3/api-docs.yaml
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Users
+        url: /v3/api-docs/user
+      - name: Devices
+        url: /v3/api-docs/device
+      - name: Ingestion
+        url: /v3/api-docs/ingestion
+      - name: Insights
+        url: /v3/api-docs/insight
+

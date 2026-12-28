@@ -2,5 +2,7 @@
 docker/kafka-data/
 
 # Other Docker persistent data
+/influxdb_data/
+/volume-data/mysql_keycloak_data/
 docker/postgres-data/
 docker/redis-data/

@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: Enerlytics
+    type: file
+    options:
+      path: /etc/enerlytics
