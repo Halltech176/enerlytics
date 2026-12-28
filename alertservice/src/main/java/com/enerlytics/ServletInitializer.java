@@ -1,5 +1,6 @@
-package com.enerlytics.alertservice;
+package com.enerlytics;
 
+import com.enerlytics.alertservice.AlertserviceApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 

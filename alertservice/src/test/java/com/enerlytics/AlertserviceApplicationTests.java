@@ -1,4 +1,4 @@
-package com.enerlytics.alertservice;
+package com.enerlytics;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
