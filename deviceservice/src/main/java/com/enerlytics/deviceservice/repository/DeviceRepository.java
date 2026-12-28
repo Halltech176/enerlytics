@@ -13,4 +13,6 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
 
     @Query("select d.id from Device d where d.user_id is not null")
     List<Long> findAssignedDeviceIds();
+
+    List<Device> findAllByUserId(Long userId);
 }

@@ -8,15 +8,6 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
       </profile>
-      <profile name="Annotation profile for alertservice" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
-        </processorPath>
-        <module name="alertservice" />
-      </profile>
       <profile name="Annotation profile for user-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -30,6 +21,16 @@
         <module name="user-service" />
         <module name="usageservice" />
       </profile>
+      <profile name="Annotation profile for insightservice" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="insightservice" />
+        <module name="alertservice" />
+      </profile>
     </annotationProcessing>
     <bytecodeTargetLevel target="25" />
   </component>
@@ -38,6 +39,7 @@
       <module name="alertservice" options="-parameters" />
       <module name="deviceservice" options="-parameters" />
       <module name="ingestionservice" options="-parameters" />
+      <module name="insightservice" options="-parameters" />
       <module name="usageservice" options="-parameters" />
       <module name="user-service" options="-parameters" />
     </option>

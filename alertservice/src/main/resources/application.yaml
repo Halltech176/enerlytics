@@ -11,7 +11,7 @@ spring:
 
       properties:
         spring.json.use.type.headers: false
-        spring.json.type.mapping: alertingEvent:com.enerlytics.kafa.event.AlertingEvent
+        spring.json.value.default.type: com.enerlytics.kafka.event.AlertingEvent
 
   datasource:
     url: jdbc:mysql://localhost:3306/enerlytics
