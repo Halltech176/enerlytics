@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: insightservice
+  ai:
+    model:
+      embedding: none
+    mistralai:
+      api-key: ${MISTRAL_API_KEY}
+      chat:
+        options:
+          model: ${MISTRAL_MODEL:mistral-small-latest}
+          temperature: 0.2
+
+server:
+  port: 8085
+
+usage:
+  service:
+    url : http://localhost:8083/api/v1/usage

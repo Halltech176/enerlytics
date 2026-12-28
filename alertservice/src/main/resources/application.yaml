@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: alertservice
+
+  kafka:
+    bootstrap-servers: localhost:9094
+    consumer:
+      group-id: alert-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.enerlytics.kafka.event.AlertingEvent
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/enerlytics
+    username: enerlytics_user
+    password: userpassword
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls: false
+
+
+
+server:
+  port: 8084
+

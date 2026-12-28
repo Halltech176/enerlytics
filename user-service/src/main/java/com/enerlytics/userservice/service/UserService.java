@@ -61,6 +61,7 @@ public class UserService {
                 .address(user.getAddress())
                 .email(user.getEmail())
                 .alerting(user.isAlerting())
+                .energyAlertingThreshold(user.getEnergyAlertingThreshold())
                 .name(user.getName())
                 .surname(user.getSurname())
                 .build();

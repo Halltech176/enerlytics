@@ -2,6 +2,7 @@ package com.enerlytics.deviceservice.service;
 
 
 import com.enerlytics.deviceservice.dto.DeviceDto;
+import java.util.List;
 import com.enerlytics.deviceservice.entity.Device;
 import com.enerlytics.deviceservice.exception.DeviceNotFoundException;
 import com.enerlytics.deviceservice.repository.DeviceRepository;
@@ -14,6 +15,10 @@ public class DeviceService {
 
     public DeviceService(DeviceRepository deviceRepository){
         this.deviceRepository = deviceRepository;
+    }
+
+    public List<Long> getAssignedDeviceIds() {
+        return deviceRepository.findAssignedDeviceIds();
     }
 
     public DeviceDto getDeviceById(Long id){
@@ -57,6 +62,11 @@ public class DeviceService {
         deviceRepository.deleteById(id);
     }
 
+    public List<DeviceDto> getAllDevicesByUserId(Long userId){
+        List<Device> devices = deviceRepository.findAllByUserId(userId);
+        return devices.stream().map(this::mapToDto).toList();
+
+    }
 
 
     private DeviceDto mapToDto(Device device) {
@@ -68,4 +78,6 @@ public class DeviceService {
                 .userId(device.getUser_id())
                 .build();
     }
+
+
 }
